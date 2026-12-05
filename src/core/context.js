@@ -4,7 +4,7 @@ class Context
 
 	static init(canvas)
 	{
-		Context.#ctx = canvas.getContext("webgl2.0");
+		Context.#ctx = canvas.getContext("webgl2");
 		if (!Context.#ctx)
 			throw Error("WebGL2.0 is not supported in this browser.");
 	}
