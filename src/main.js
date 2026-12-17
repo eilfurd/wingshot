@@ -1,5 +1,6 @@
 import Context from "./core/context";
 import Mesh from "./core/graphics/mesh";
+import Quad from "./core/graphics/primitives/quad";
 import Shader from "./core/graphics/shader";
 
 const canvas = document.getElementById("webgl");
@@ -40,10 +41,7 @@ void main()
 
 const shader = new Shader(vertSrc, fragSrc);
 
-const mesh = new Mesh({
-	aPosition: { data: new Float32Array([-0.5, -0.5, 0.5, -0.5, 0.0, 0.5]), size: 2 },
-	aColor: { data: new Float32Array([1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]), size: 3 }
-}, new Uint8Array([0, 1, 2]));
+const quad = new Quad();
 
 function render()
 {
@@ -51,7 +49,7 @@ function render()
 	gl.clear(gl.COLOR_BUFFER_BIT);
 
 	shader.bind();
-	mesh.draw();
+	quad.draw();
 
 	requestAnimationFrame(render);
 }
