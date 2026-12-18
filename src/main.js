@@ -1,6 +1,5 @@
 import Context from "./core/context";
-import Mesh from "./core/graphics/mesh";
-import Quad from "./core/graphics/primitives/quad";
+import Quad from "./core/primitives/quad";
 import Shader from "./core/graphics/shader";
 
 const canvas = document.getElementById("webgl");
